@@ -39,7 +39,7 @@
   <section aria-labelledby="crypto-heading">
     <h2 id="crypto-heading">Поддержать криптовалютой</h2>
     <p>Выберите валюту и сеть для перевода.</p>
-    <div><button class="crypto-option" data-crypto="btc" aria-pressed="true">Bitcoin</button><button class="crypto-option" data-crypto="eth" aria-pressed="false">Ethereum</button><button class="crypto-option" data-crypto="usdt" aria-pressed="false">USDT</button></div>
+    <div><button class="crypto-option" data-crypto="btc" aria-pressed="true">Bitcoin</button><button class="crypto-option" data-crypto="eth" aria-pressed="false">Ethereum</button></div>
     <h3 id="crypto-name">Bitcoin</h3>
     <p>Сеть: <strong id="crypto-network">Bitcoin</strong></p>
     <div id="crypto-qr" class="wallet-qr" aria-label="QR-код адреса кошелька"></div>
@@ -73,8 +73,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const wallets = {
     btc: {name:'Bitcoin', network:'Bitcoin', address:'bc1qgw4mjcyjn5qr2c00cz9x40m0kn6enjtxx7q4rt'},
-    eth: {name:'Ethereum', network:'Ethereum', address:'0xbDB318a5c081D001e6cACB974B26A7e7550F2F5E'},
-    usdt: {name:'USDT', network:'Ethereum (ERC-20)', address:'0xbDB318a5c081D001e6cACB974B26A7e7550F2F5E'}
+    eth: {name:'Ethereum', network:'Ethereum', address:'0xbDB318a5c081D001e6cACB974B26A7e7550F2F5E'}
   };
   let selected = 'btc';
   const message = document.getElementById('crypto-status');
