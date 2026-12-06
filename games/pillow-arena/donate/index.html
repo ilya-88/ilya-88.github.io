@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://ilya-88.github.io/games/pillow-arena/donate/">
   <link rel="stylesheet" href="/games/pillow-arena/site.css">
   <style>.donation-frame{display:block;width:100%;max-width:500px;height:480px;border:0;border-radius:12px;background:#fff}[hidden]{display:none!important}.donation-note{max-width:52ch}</style>
-</head>
+<style>.crypto-option{font:inherit;border:1px solid #76968e;background:#244b4b;color:#fff4dd;border-radius:9px;padding:9px 13px;margin:4px;cursor:pointer}.crypto-option[aria-pressed=true]{background:#eab66a;color:#14292a}.wallet-address{display:block;overflow-wrap:anywhere;font-family:monospace;background:#0e2629;border-radius:9px;padding:12px;max-width:500px}.wallet-qr{display:inline-block;background:white;padding:8px;line-height:0;border-radius:8px}.wallet-qr svg{width:200px;height:200px}.copy-status{color:#f0bc69}</style><script src="./qrcode.js" defer></script></head>
 <body><main>
   <nav aria-label="Навигация сайта"><a href="/games/pillow-arena/">Pillow Arena</a><a href="/games/pillow-arena/support/">Помощь с игрой</a></nav>
   <p class="eyebrow">PILLOW ARENA</p>
@@ -22,6 +22,17 @@
     <iframe id="widget" class="donation-frame" title="Форма перевода ЮMoney для поддержки Pillow Arena" hidden></iframe>
     <p id="fallback" hidden>Если форма не открылась, <a id="payment-link" rel="noreferrer">перейдите на страницу сбора ЮMoney</a>.</p>
     <noscript>Чтобы открыть форму, включите JavaScript или вернитесь к странице поддержки в игре.</noscript>
+  </section>
+  <section aria-labelledby="crypto-heading">
+    <h2 id="crypto-heading">Поддержать криптовалютой</h2>
+    <p>Выберите валюту и сеть для перевода.</p>
+    <div><button class="crypto-option" data-crypto="btc" aria-pressed="true">Bitcoin</button><button class="crypto-option" data-crypto="eth" aria-pressed="false">Ethereum</button><button class="crypto-option" data-crypto="usdt" aria-pressed="false">USDT</button></div>
+    <h3 id="crypto-name">Bitcoin</h3>
+    <p>Сеть: <strong id="crypto-network">Bitcoin</strong></p>
+    <div id="crypto-qr" class="wallet-qr" aria-label="QR-код адреса кошелька"></div>
+    <p>Адрес кошелька</p><span id="crypto-address" class="wallet-address">bc1qgw4mjcyjn5qr2c00cz9x40m0kn6enjtxx7q4rt</span>
+    <button class="crypto-option" id="copy-address" type="button">Скопировать адрес</button><p id="crypto-status" role="status" class="copy-status"></p>
+    <p>Отправляйте только выбранную валюту в указанной сети.</p>
   </section>
   <footer><p>Pillow Arena · <a href="/games/pillow-arena/support/">Помощь с игрой</a> · <a href="/games/pillow-arena/privacy/">Конфиденциальность</a></p></footer>
 </main>
@@ -45,4 +56,31 @@
   }
 })();
 </script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const wallets = {
+    btc: {name:'Bitcoin', network:'Bitcoin', address:'bc1qgw4mjcyjn5qr2c00cz9x40m0kn6enjtxx7q4rt'},
+    eth: {name:'Ethereum', network:'Ethereum', address:'0xbDB318a5c081D001e6cACB974B26A7e7550F2F5E'},
+    usdt: {name:'USDT', network:'Ethereum (ERC-20)', address:'0xbDB318a5c081D001e6cACB974B26A7e7550F2F5E'}
+  };
+  let selected = 'btc';
+  const message = document.getElementById('crypto-status');
+  function render() {
+    const wallet = wallets[selected];
+    document.getElementById('crypto-name').textContent=wallet.name;
+    document.getElementById('crypto-network').textContent=wallet.network;
+    document.getElementById('crypto-address').textContent=wallet.address;
+    message.textContent='';
+    try {const qr=qrcode(0,'M');qr.addData(wallet.address);qr.make();document.getElementById('crypto-qr').innerHTML=qr.createSvgTag({cellSize:5,margin:20,alt:'QR-код адреса кошелька'});}
+    catch (_) {document.getElementById('crypto-qr').hidden=true;message.textContent='Не удалось показать QR-код. Адрес доступен ниже.';}
+  }
+  document.querySelectorAll('[data-crypto]').forEach(button=>button.addEventListener('click',()=>{
+    selected=button.dataset.crypto;document.querySelectorAll('[data-crypto]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));render();
+  }));
+  document.getElementById('copy-address').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(wallets[selected].address);message.textContent='Адрес скопирован.';}catch(_){message.textContent='Не удалось скопировать: выделите адрес вручную.';}});
+  render();
+});
+</script>
 </body></html>
+
+
