@@ -15,6 +15,16 @@
   <h1>Поддержать Pillow Arena</h1>
   <p class="lead">Помогите разработке игры и оплате игрового сервера.</p>
   <p class="donation-note">Поддержка добровольная. Она не открывает предметы или игровые преимущества — награды за игру доступны всем.</p>
+  <section aria-labelledby="sbp-heading">
+    <h2 id="sbp-heading">Поддержать через СБП</h2>
+    <p>Откройте ссылку и выберите приложение своего банка для перевода.</p>
+    <p><a id="sbp-link" class="button primary" href="https://c2c.cbrpay.ru/BS1I006DEME4HVG78SBQV35SVFJTD3OQ" rel="noreferrer">Открыть приложение банка</a></p>
+    <p>Или отсканируйте QR-код в приложении банка:</p>
+    <div id="sbp-qr" class="wallet-qr" aria-label="QR-код СБП" hidden></div>
+    <p><button id="sbp-save" class="crypto-option" type="button" hidden>Сохранить QR-код</button></p>
+    <p id="sbp-status" class="copy-status" role="status"></p>
+    <noscript>Для показа QR-кода включите JavaScript; ссылка для перехода в банк доступна выше.</noscript>
+  </section>
   <section aria-labelledby="payment-heading">
     <h2 id="payment-heading">Перевод через ЮMoney</h2>
     <p>Платёж обрабатывает ЮMoney. Сервис удерживает комиссию из суммы перевода.</p>
@@ -91,6 +101,46 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
   document.getElementById('copy-address').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(wallets[selected].address);message.textContent='Адрес скопирован.';}catch(_){message.textContent='Не удалось скопировать: выделите адрес вручную.';}});
   render();
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const link = document.getElementById('sbp-link');
+  const container = document.getElementById('sbp-qr');
+  const save = document.getElementById('sbp-save');
+  const status = document.getElementById('sbp-status');
+  let qrData;
+  try {
+    const qr = qrcode(0, 'M');
+    qr.addData(link.href);
+    qr.make();
+    qrData = qr.createDataURL(8, 32);
+    const img = document.createElement('img');
+    img.src = qrData;
+    img.alt = 'QR-код СБП для поддержки Pillow Arena';
+    img.width = 224;
+    img.height = 224;
+    container.appendChild(img);
+    container.hidden = false;
+    save.hidden = false;
+  } catch (_) {
+    status.textContent = 'Не удалось показать QR-код. Используйте кнопку перехода в банк.';
+  }
+  save.addEventListener('click', () => {
+    const image = new Image();
+    image.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      canvas.getContext('2d').drawImage(image, 0, 0);
+      const download = document.createElement('a');
+      download.href = canvas.toDataURL('image/png');
+      download.download = 'pillow-arena-sbp.png';
+      download.click();
+    };
+    image.onerror = () => { status.textContent = 'Не удалось сохранить QR-код. Можно сделать снимок экрана.'; };
+    image.src = qrData;
+  });
 });
 </script>
 </body></html>
