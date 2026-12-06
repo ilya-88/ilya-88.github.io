@@ -19,8 +19,16 @@
     <h2 id="payment-heading">Перевод через ЮMoney</h2>
     <p>Платёж обрабатывает ЮMoney. Сервис удерживает комиссию из суммы перевода.</p>
     <p id="status" role="status">Загружаем форму ЮMoney…</p>
-    <iframe id="widget" class="donation-frame" title="Форма перевода ЮMoney для поддержки Pillow Arena" hidden></iframe>
-    <p id="fallback" hidden>Если форма не открылась, <a id="payment-link" rel="noreferrer">перейдите на страницу сбора ЮMoney</a>.</p>
+    <form id="direct-form" method="post" action="https://yoomoney.ru/quickpay/confirm" hidden>
+      <h3>Поддержка разработки Pillow Arena</h3>
+      <input type="hidden" name="receiver" value="410012044820164">
+      <input type="hidden" name="quickpay-form" value="button">
+      <input type="hidden" name="label" value="PillowArena-support">
+      <p><label for="support-sum">Сумма перевода, ₽</label><br><input id="support-sum" name="sum" type="number" min="2" max="15000" step="0.01" value="50" inputmode="decimal" required></p>
+      <fieldset><legend>Способ оплаты</legend><label><input type="radio" name="paymentType" value="AC" checked> Банковская карта</label><br><label><input type="radio" name="paymentType" value="PC"> Кошелёк ЮMoney</label></fieldset>
+      <p><button class="crypto-option" type="submit">Перейти к переводу</button></p>
+    </form>
+    <p id="fallback" hidden><a id="payment-link" rel="noreferrer">Открыть страницу сбора ЮMoney</a></p>
     <noscript>Чтобы открыть форму, включите JavaScript или вернитесь к странице поддержки в игре.</noscript>
   </section>
   <section aria-labelledby="crypto-heading">
@@ -45,11 +53,11 @@
     const config = await response.json();
     const match = typeof config.url === 'string' && /^https:\/\/yoomoney\.ru\/fundraise\/([A-Za-z0-9._-]{1,100})$/.exec(config.url);
     if (!match || match[0] !== config.url) throw new Error('unavailable');
-    const widget = document.getElementById('widget');
     document.getElementById('payment-link').href = config.url;
-    widget.src = 'https://yoomoney.ru/quickpay/fundraise/widget?billNumber=' + encodeURIComponent(match[1]);
-    widget.hidden = false;
     document.getElementById('fallback').hidden = false;
+    // Only the confirmed fundraiser is associated with this wallet. A changed
+    // admin link is used directly until its destination is verified.
+    if (match[1] === '1M04DIG6RHI.261206') document.getElementById('direct-form').hidden = false;
     status.hidden = true;
   } catch (_) {
     status.textContent = 'Форма временно недоступна. Попробуйте позже.';
@@ -82,5 +90,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 </body></html>
+
 
 
