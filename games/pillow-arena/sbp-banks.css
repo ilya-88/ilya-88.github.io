@@ -1,0 +1,4 @@
+[data-bank-picker] input { box-sizing: border-box; width: 100%; max-width: 32rem; margin: .35rem 0 .7rem; font: inherit; padding: .55rem .7rem; border: 1px solid #76968e; border-radius: .5rem; background: #10272c; color: #fff4dd; }
+[data-bank-list] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .5rem; max-width: 37rem; margin: 0 0 .8rem; }
+[data-bank-list] a { display: grid; place-items: center; min-height: 44px; padding: .25rem .4rem; border: 1px solid #76968e; border-radius: .5rem; font: inherit; color: #fff4dd; background: #244b4b; text-decoration: none; }
+[data-bank-picker] [hidden], [data-bank-picker][hidden] { display: none !important; }

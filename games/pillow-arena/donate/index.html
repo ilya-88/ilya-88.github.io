@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://ilya-88.github.io/games/pillow-arena/donate/">
   <link rel="stylesheet" href="/games/pillow-arena/site.css">
   <style>.donation-frame{display:block;width:100%;max-width:500px;height:480px;border:0;border-radius:12px;background:#fff}[hidden]{display:none!important}.donation-note{max-width:52ch}</style>
-<style>.crypto-option{font:inherit;border:1px solid #76968e;background:#244b4b;color:#fff4dd;border-radius:9px;padding:9px 13px;margin:4px;cursor:pointer}.crypto-option[aria-pressed=true]{background:#eab66a;color:#14292a}.wallet-address{display:block;overflow-wrap:anywhere;font-family:monospace;background:#0e2629;border-radius:9px;padding:12px;max-width:500px}.wallet-qr{display:inline-block;background:white;padding:8px;line-height:0;border-radius:8px}.wallet-qr svg{width:200px;height:200px}.copy-status{color:#f0bc69}</style><script src="./qrcode.js" defer></script></head>
+<style>.crypto-option{font:inherit;border:1px solid #76968e;background:#244b4b;color:#fff4dd;border-radius:9px;padding:9px 13px;margin:4px;cursor:pointer}.crypto-option[aria-pressed=true]{background:#eab66a;color:#14292a}.wallet-address{display:block;overflow-wrap:anywhere;font-family:monospace;background:#0e2629;border-radius:9px;padding:12px;max-width:500px}.wallet-qr{display:inline-block;background:white;padding:8px;line-height:0;border-radius:8px}.wallet-qr svg{width:200px;height:200px}.copy-status{color:#f0bc69}</style><script src="./qrcode.js" defer></script><link rel="stylesheet" href="../sbp-banks.css"><script defer src="../sbp-banks.js"></script></head>
 <body><main>
   <nav aria-label="Навигация сайта"><a href="/games/pillow-arena/">Pillow Arena</a><a href="/games/pillow-arena/support/">Помощь с игрой</a></nav>
   <p class="eyebrow">PILLOW ARENA</p>
@@ -17,8 +17,13 @@
   <p class="donation-note">Поддержка добровольная. Она не открывает предметы или игровые преимущества — награды за игру доступны всем.</p>
   <section aria-labelledby="sbp-heading">
     <h2 id="sbp-heading">Поддержать через СБП</h2>
-    <p>Откройте ссылку и выберите приложение своего банка для перевода.</p>
-    <p><a id="sbp-link" class="button primary" href="https://c2c.cbrpay.ru/BS1I006DEME4HVG78SBQV35SVFJTD3OQ" rel="noreferrer">Открыть приложение банка</a></p>
+    <div data-bank-picker hidden>
+      <label for="bank-search">Выберите свой банк</label><br>
+      <input id="bank-search" type="search" placeholder="Поиск банка" aria-label="Поиск банка" autocomplete="off">
+      <div data-bank-list></div>
+      <p data-bank-empty role="status" hidden>Такого банка в списке нет.</p>
+    </div>
+    <p><a id="sbp-link" class="button" href="https://c2c.cbrpay.ru/BS1I006DEME4HVG78SBQV35SVFJTD3OQ" rel="noreferrer">Список на сайте СБП</a></p>
     <p>Или отсканируйте QR-код в приложении банка:</p>
     <div id="sbp-qr" class="wallet-qr" aria-label="QR-код СБП" hidden></div>
     <p><button id="sbp-save" class="crypto-option" type="button" hidden>Сохранить QR-код</button></p>
@@ -36,8 +41,8 @@
       <input type="hidden" name="quickpay-form" value="button">
       <input type="hidden" name="label" value="PillowArena-support">
       <p><label for="support-sum">Сумма перевода, ₽</label><br><input id="support-sum" name="sum" type="number" min="2" max="15000" step="0.01" value="50" inputmode="decimal" required></p>
-      <fieldset><legend>Способ оплаты</legend><label><input type="radio" name="paymentType" value="AC" checked> Банковская карта</label><br><label><input type="radio" name="paymentType" value="PC"> Кошелёк ЮMoney</label></fieldset>
-      <p><button class="crypto-option" type="submit">Перейти к переводу</button></p>
+      <input type="hidden" name="paymentType" value="PC"><p>Для оплаты из кошелька выберите «Из ЮMoney» на следующем экране.</p>
+      <p><button class="crypto-option" type="submit">Перейти в ЮMoney</button></p>
     </form>
     <p id="fallback" hidden><a id="payment-link" rel="noreferrer">Открыть страницу сбора ЮMoney</a></p>
     <noscript>Чтобы открыть форму, включите JavaScript или вернитесь к странице поддержки в игре.</noscript>

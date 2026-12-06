@@ -1,0 +1,23 @@
+{
+  "Банк ВТБ": {
+    "url": "https://online.vneshtbank.ru/i/sbp_link/BS1I006DEME4HVG78SBQV35SVFJTD3OQ"
+  },
+  "Т-Банк": {
+    "url": "https://t.tb.ru/c2cpl/BS1I006DEME4HVG78SBQV35SVFJTD3OQ",
+    "android_app": "tinkoffbank://Main/cpl/pay?qrId=BS1I006DEME4HVG78SBQV35SVFJTD3OQ"
+  },
+  "Альфа-Банк": {
+    "url": "https://payzonaecom.com/mobile-public/api/v1/goto/c2cqr/BS1I006DEME4HVG78SBQV35SVFJTD3OQ",
+    "android_app": "alfabank://webFeature?url=https://web.alfabank.ru/transfers/external/phone-transfer?qrId=BS1I006DEME4HVG78SBQV35SVFJTD3OQ"
+  },
+  "Газпромбанк": {
+    "url": "https://sbpgpb.ru/c2cpayments/BS1I006DEME4HVG78SBQV35SVFJTD3OQ",
+    "android_app": "bank100000000001://c2c.cbrpay.ru/BS1I006DEME4HVG78SBQV35SVFJTD3OQ"
+  },
+  "МТС-Банк": {
+    "url": "https://mdeng.ru/p/c2cqr/BS1I006DEME4HVG78SBQV35SVFJTD3OQ"
+  },
+  "Совкомбанк": {
+    "url": "bank100000000013://c2c.cbrpay.ru/BS1I006DEME4HVG78SBQV35SVFJTD3OQ"
+  }
+}
