@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поддержать Pillow Arena — пробная форма</title>
+<link rel="stylesheet" href="/games/pillow-arena/site.css">
+<style>
+.box{max-width:500px;background:#fff;border-radius:16px;padding:24px;color:#242333} .box label{display:block;margin:16px 0 8px} .box input[type=number]{font:inherit;width:100%;box-sizing:border-box;padding:12px;border:1px solid #888;border-radius:8px} .methods label{display:flex;align-items:center;gap:8px;margin:12px 0}.box button{font:inherit;background:#7041db;color:#fff;padding:14px 20px;border:0;border-radius:9px;cursor:pointer}.hint{font-size:.92em;line-height:1.5}.preview{font-weight:bold}
+</style>
+</head>
+<body><main>
+<nav aria-label="Навигация сайта"><a href="/games/pillow-arena/">Pillow Arena</a></nav>
+<p class="eyebrow">PILLOW ARENA</p><h1>Поддержать Pillow Arena</h1>
+<p class="lead">Помогите развитию игры и оплате игрового сервера.</p>
+<p>Поддержка добровольная и не даёт игровых преимуществ.</p>
+<section class="box" aria-labelledby="form-title">
+<h2 id="form-title">Поддержка разработки Pillow Arena</h2>
+<p class="preview">Пробная форма — перевод настоящий, если его подтвердить в ЮMoney.</p>
+<form method="post" action="https://yoomoney.ru/quickpay/confirm">
+<input type="hidden" name="receiver" value="410012044820164">
+<input type="hidden" name="quickpay-form" value="button">
+<input type="hidden" name="label" value="PillowArena-support">
+<label for="sum">Сумма перевода, ₽</label>
+<input id="sum" name="sum" type="number" min="2" max="15000" step="0.01" value="50" required inputmode="decimal">
+<fieldset class="methods"><legend>Способ оплаты</legend>
+<label><input type="radio" name="paymentType" value="AC" checked> Банковская карта</label>
+<label><input type="radio" name="paymentType" value="PC"> Кошелёк ЮMoney</label>
+</fieldset>
+<p class="hint">Далее откроется ЮMoney для проверки и подтверждения перевода. ЮMoney может удержать комиссию с получателя.</p>
+<button type="submit">Перейти к переводу</button>
+</form></section>
+<footer><p>Pillow Arena · <a href="/games/pillow-arena/support/">Помощь с игрой</a></p></footer>
+</main></body></html>
+
